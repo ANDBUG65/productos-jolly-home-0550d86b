@@ -11,6 +11,7 @@ on:
       - 'eas.json'
       - 'package.json'
       - 'package-lock.json'
+      - 'tailwind.config.js'
       - '.github/workflows/android-apk.yml'
   workflow_dispatch:
 permissions:
