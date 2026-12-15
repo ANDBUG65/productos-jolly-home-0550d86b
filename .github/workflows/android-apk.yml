@@ -36,6 +36,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Generate Android project
         run: npx expo prebuild --platform android --no-install --clean
+      - name: Use preinstalled JDK without Foojay resolver
+        run: sed -i '/foojay-resolver-convention/d' node_modules/@react-native/gradle-plugin/settings.gradle.kts
       - name: Build standalone release APK
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleRelease
